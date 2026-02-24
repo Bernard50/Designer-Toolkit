@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Designer's Quality Checklist</title>
+  <meta name="description"
+    content="A principled quality framework across every design discipline. Elevate your Product, Brand, Print, Motion, Web & Packaging design.">
+  <meta name="keywords"
+    content="design checklist, designer quality framework, product design, brand design, web design framework">
+  <meta name="author" content="Designer">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://byamb.github.io/Designer/">
+  <meta property="og:title" content="Designer's Quality Checklist">
+  <meta property="og:description"
+    content="A principled quality framework across every design discipline. Tap an item to check it off — each one tells you why it matters.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/byamb/Designer/main/og-image.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://byamb.github.io/Designer/">
+  <meta property="twitter:title" content="Designer's Quality Checklist">
+  <meta property="twitter:description"
+    content="A principled quality framework across every design discipline. Tap an item to check it off — each one tells you why it matters.">
+  <meta property="twitter:image" content="https://raw.githubusercontent.com/byamb/Designer/main/og-image.png">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,400&family=Syne:wght@400;600;700&family=Syne+Mono&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════
+   DESIGN SYSTEM — LIGHT TOKENS
+═══════════════════════════════════════════ */
+    :root {
+      --bg: #f4efe6;
+      --surface: #faf7f2;
+      --surface-alt: #ece6db;
+      --border: #d8d0c2;
+      --border-soft: #e6e0d6;
+      --ink: #18150f;
+      --ink-2: #3b3529;
+      --ink-3: #7a7265;
+      --ink-4: #b0a898;
+      --accent: #c47c32;
+      --accent-lt: #f2dfc0;
+      --accent-dk: #8c561e;
+      --red: #bf3b2b;
+      --red-bg: #fceeed;
+      --amber: #b5750b;
+      --amber-bg: #fef8e7;
+      --green: #1c7a49;
+      --green-bg: #ebf7f1;
+
+      --ff-d: 'Fraunces', Georgia, serif;
+      --ff-b: 'Syne', sans-serif;
+      --ff-m: 'Syne Mono', monospace;
+
+      --s1: 4px;
+      --s2: 8px;
+      --s3: 12px;
+      --s4: 16px;
+      --s5: 20px;
+      --s6: 24px;
+      --s8: 32px;
+      --s10: 40px;
+      --s12: 48px;
+      --s16: 64px;
+
+      --r-sm: 6px;
+      --r-md: 10px;
+      --r-lg: 16px;
+      --r-pill: 999px;
+
+      --sh-sm: 0 1px 4px rgba(24, 21, 15, .07);
+      --sh-md: 0 4px 14px rgba(24, 21, 15, .09);
+
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --tf: 140ms;
+      --tb: 240ms;
+      --ts: 400ms;
+
+      --gutter: 16px;
+    }
+
+    /* ═══════════════════════════════════════════
+   DESIGN SYSTEM — DARK TOKENS
+═══════════════════════════════════════════ */
+    [data-theme="dark"] {
+      --bg: #0f0e09;
+      --surface: #181610;
+      --surface-alt: #221f18;
+      --border: #2e2b22;
+      --border-soft: #252118;
+      --ink: #f2ede4;
+      --ink-2: #cec8be;
+      --ink-3: #7a7265;
+      --ink-4: #403c34;
+      --accent: #d4924e;
+      --accent-lt: #38271a;
+      --accent-dk: #e8b07a;
+      --red: #e05748;
+      --red-bg: #2a1510;
+      --amber: #d4a030;
+      --amber-bg: #2a1f08;
+      --green: #4ab87a;
+      --green-bg: #0d2219;
+      --sh-sm: 0 1px 4px rgba(0, 0, 0, .3);
+      --sh-md: 0 4px 14px rgba(0, 0, 0, .4);
+    }
+
+    /* ═══════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--ff-b);
+      font-size: 15px;
+      line-height: 1.55;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: background var(--tb), color var(--tb);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit
+    }
+
+    svg {
+      display: block;
+      flex-shrink: 0
+    }
+
+    /* paper grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: .35;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)' opacity='.04'/%3E%3C/svg%3E");
+    }
+
+    /* ═══════════════════════════════════════════
+   HEADER — mobile first
+═══════════════════════════════════════════ */
+    .hd {
+      position: relative;
+      padding: var(--s10) var(--gutter) var(--s8);
+      padding-right: calc(var(--gutter) + 56px);
+      /* room for toggle */
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .hd-eye {
+      display: flex;
+      align-items: center;
+      gap: var(--s2);
+      margin-bottom: var(--s3)
+    }
+
+    .hd-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: blink 2.5s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: .3;
+        transform: scale(.6)
+      }
+    }
+
+    .hd-tag {
+      font-family: var(--ff-m);
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ink-3)
+    }
+
+    .hd-title {
+      font-family: var(--ff-d);
+      font-size: clamp(28px, 7.5vw, 56px);
+      font-weight: 900;
+      line-height: 1.06;
+      color: var(--ink)
+    }
+
+    .hd-title em {
+      font-style: italic;
+      color: var(--accent)
+    }
+
+    .hd-sub {
+      margin-top: var(--s3);
+      font-size: 13px;
+      color: var(--ink-3);
+      line-height: 1.7;
+      max-width: 380px
+    }
+
+    .hd-ghost {
+      position: absolute;
+      right: -10px;
+      bottom: -6px;
+      font-family: var(--ff-d);
+      font-size: clamp(60px, 16vw, 120px);
+      font-weight: 900;
+      font-style: italic;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--border);
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+    }
+
+    /* ── Theme toggle ── */
+    .theme-btn {
+      position: absolute;
+      top: var(--s5);
+      right: var(--gutter);
+      width: 48px;
+      height: 28px;
+      border-radius: var(--r-pill);
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 3px 4px;
+      transition: background var(--tb), border-color var(--tb);
+      z-index: 5;
+    }
+
+    .theme-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform var(--tb) var(--ease), background var(--tb);
+    }
+
+    [data-theme="dark"] .theme-thumb {
+      transform: translateX(20px)
+    }
+
+    /* ═══════════════════════════════════════════
+   STICKY PROGRESS BAR
+═══════════════════════════════════════════ */
+    .prog {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: var(--s3);
+      padding: 10px var(--gutter);
+      background: rgba(244, 239, 230, .94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: background var(--tb), border-color var(--tb);
+    }
+
+    [data-theme="dark"] .prog {
+      background: rgba(15, 14, 9, .94)
+    }
+
+    .prog-lbl {
+      font-family: var(--ff-m);
+      font-size: 10px;
+      letter-spacing: .06em;
+      color: var(--ink-3);
+      white-space: nowrap
+    }
+
+    .prog-track {
+      flex: 1;
+      height: 3px;
+      background: var(--border);
+      border-radius: var(--r-pill);
+      overflow: hidden
+    }
+
+    .prog-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: var(--r-pill);
+      width: 0%;
+      transition: width var(--ts) var(--ease)
+    }
+
+    .prog-pct {
+      font-family: var(--ff-m);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--accent-dk);
+      min-width: 30px;
+      text-align: right
+    }
+
+    /* ═══════════════════════════════════════════
+   DISCIPLINE TABS — horizontal scroll mobile
+═══════════════════════════════════════════ */
+    .tabs-shell {
+      position: sticky;
+      top: 41px;
+      z-index: 19;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      transition: background var(--tb), border-color var(--tb);
+    }
+
+    .tabs-row {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0 var(--gutter);
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+    }
+
+    .tabs-row::-webkit-scrollbar {
+      display: none
+    }
+
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 14px var(--s5);
+      font-family: var(--ff-b);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--ink-4);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color var(--tf), border-color var(--tf);
+      min-height: 48px;
+      /* accessible tap target */
+    }
+
+    .tab-btn:hover {
+      color: var(--ink-2)
+    }
+
+    .tab-btn.on {
+      color: var(--accent-dk);
+      border-bottom-color: var(--accent)
+    }
+
+    /* ═══════════════════════════════════════════
+   PAGE LAYOUT — 1 col mobile → 2 col desktop
+═══════════════════════════════════════════ */
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto
+    }
+
+    .sidebar {
+      display: none
+    }
+
+    .main {
+      padding: var(--s6) var(--gutter) var(--s16)
+    }
+
+    /* ═══════════════════════════════════════════
+   MOBILE SCORE CARD
+═══════════════════════════════════════════ */
+    .score-card {
+      background: var(--ink);
+      border-radius: var(--r-lg);
+      padding: var(--s5) var(--s6);
+      margin-bottom: var(--s6);
+      display: flex;
+      align-items: center;
+      gap: var(--s5);
+      position: relative;
+      overflow: hidden;
+      transition: background var(--tb), border-color var(--tb);
+    }
+
+    [data-theme="dark"] .score-card {
+      background: var(--surface);
+      border: 1px solid var(--border)
+    }
+
+    .score-card::before {
+      content: '';
+      position: absolute;
+      top: -24px;
+      right: -24px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: rgba(196, 124, 50, .15);
+      pointer-events: none;
+    }
+
+    .sc-ring {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      flex-shrink: 0
+    }
+
+    .sc-ring svg {
+      transform: rotate(-90deg)
+    }
+
+    .sc-rt {
+      fill: none;
+      stroke: rgba(255, 255, 255, .1);
+      stroke-width: 5
+    }
+
+    [data-theme="dark"] .sc-rt {
+      stroke: var(--border)
+    }
+
+    .sc-rv {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-dasharray: 151;
+      stroke-dashoffset: 151;
+      transition: stroke-dashoffset var(--ts) var(--ease)
+    }
+
+    .sc-pct {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ff-m);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent)
+    }
+
+    .sc-info {
+      flex: 1;
+      min-width: 0
+    }
+
+    .sc-n {
+      font-family: var(--ff-d);
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1;
+      color: #fff
+    }
+
+    [data-theme="dark"] .sc-n {
+      color: var(--ink)
+    }
+
+    .sc-of {
+      font-family: var(--ff-m);
+      font-size: 10px;
+      color: rgba(255, 255, 255, .45);
+      letter-spacing: .06em;
+      margin-top: 2px
+    }
+
+    [data-theme="dark"] .sc-of {
+      color: var(--ink-3)
+    }
+
+    .sc-msg {
+      font-family: var(--ff-d);
+      font-style: italic;
+      font-size: 13px;
+      color: rgba(255, 255, 255, .6);
+      margin-top: var(--s2)
+    }
+
+    [data-theme="dark"] .sc-msg {
+      color: var(--ink-3)
+    }
+
+    /* ═══════════════════════════════════════════
+   LEGEND
+═══════════════════════════════════════════ */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s3);
+      margin-bottom: var(--s6)
+    }
+
+    .leg-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--ff-m);
+      font-size: 10px;
+      color: var(--ink-3)
+    }
+
+    .leg-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0
+    }
+
+    /* ═══════════════════════════════════════════
+   AI UPLOAD ZONE
+═══════════════════════════════════════════ */
+    .ai-zone {
+      margin-bottom: var(--s8);
+      padding: var(--s5);
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      text-align: center;
+      transition: all var(--tf);
+      position: relative;
+    }
+
+    .ai-zone.dragover {
+      border-color: var(--accent);
+      background: rgba(196, 124, 50, .05);
+    }
+
+    .ai-zone-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--s2);
+      margin-bottom: var(--s3);
+      font-family: var(--ff-m);
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent-dk);
+    }
+
+    .ai-zone-icon {
+      color: var(--accent);
+    }
+
+    .ai-zone-title {
+      font-family: var(--ff-d);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: var(--s1);
+    }
+
+    .ai-zone-desc {
+      font-size: 12px;
+      color: var(--ink-3);
+      max-width: 320px;
+      margin: 0 auto var(--s4);
+    }
+
+    .ai-upload-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s2);
+      padding: 10px var(--s6);
+      border-radius: var(--r-pill);
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--ff-m);
+      font-size: 11px;
+      letter-spacing: .05em;
+      font-weight: 600;
+      transition: transform var(--tf), box-shadow var(--tf);
+    }
+
+    [data-theme="dark"] .ai-upload-btn {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .ai-upload-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--sh-md);
+    }
+
+    .ai-preview-wrap {
+      display: none;
+      align-items: center;
+      gap: var(--s4);
+      background: var(--bg);
+      padding: var(--s3);
+      border-radius: var(--r-md);
+      border: 1px solid var(--border-soft);
+      text-align: left;
+    }
+
+    .ai-preview-wrap.show {
+      display: flex;
+    }
+
+    .ai-preview-img {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--r-sm);
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .ai-preview-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ai-preview-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ai-preview-size {
+      font-family: var(--ff-m);
+      font-size: 10px;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+
+    .ai-analyze-btn {
+      background: var(--accent);
+      color: #fff;
+      padding: 8px var(--s4);
+      border-radius: var(--r-pill);
+      font-family: var(--ff-m);
+      font-size: 11px;
+    }
+
+    .ai-analyze-btn:hover {
+      background: var(--accent-dk);
+    }
+
+    .ai-remove-btn {
+      background: var(--surface-alt);
+      color: var(--ink-3);
+      padding: 8px var(--s3);
+      border-radius: var(--r-pill);
+      font-family: var(--ff-m);
+      font-size: 11px;
+      margin-right: var(--s2);
+    }
+
+    .ai-remove-btn:hover {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    .ai-coming-soon {
+      display: none;
+      padding: var(--s5);
+      background: var(--surface-alt);
+      border-radius: var(--r-md);
+      color: var(--ink-3);
+      font-size: 13px;
+    }
+
+    .ai-coming-soon.show {
+      display: block;
+    }
+
+    input[type="file"].ai-hidden-input {
+      display: none;
+    }
+
+    /* ═══════════════════════════════════════════
+   PANELS
+═══════════════════════════════════════════ */
+    .panel {
+      display: none
+    }
+
+    .panel.on {
+      display: block
+    }
+
+    /* ═══════════════════════════════════════════
+   PILLAR SECTION
+═══════════════════════════════════════════ */
+    .pillar {
+      margin-bottom: var(--s8);
+      scroll-margin-top: 104px
+    }
+
+    .pillar-hd {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--s3);
+      margin-bottom: var(--s4);
+      padding-bottom: var(--s4);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pillar-ico {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: var(--r-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      margin-top: 2px;
+    }
+
+    .pillar-meta {
+      flex: 1;
+      min-width: 0
+    }
+
+    .pillar-name {
+      font-family: var(--ff-d);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2
+    }
+
+    .pillar-desc {
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-top: 3px;
+      font-family: var(--ff-m);
+      letter-spacing: .05em
+    }
+
+    .pillar-ct {
+      font-family: var(--ff-m);
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: var(--r-pill);
+      background: var(--surface-alt);
+      color: var(--ink-3);
+      white-space: nowrap;
+      align-self: flex-start;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════════════════════════════════
+   CHECK ITEMS — full-width, touch-friendly
+═══════════════════════════════════════════ */
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .ci {
+      /* full-width block, not inline */
+      display: flex;
+      align-items: flex-start;
+      gap: var(--s3);
+      width: 100%;
+      text-align: left;
+      padding: var(--s4);
+      border-radius: var(--r-md);
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      transition: border-color var(--tf), background var(--tf), box-shadow var(--tf), transform var(--tf);
+      min-height: 52px;
+      /* ensures 44px+ touch target */
+      cursor: pointer;
+    }
+
+    .ci:hover {
+      border-color: var(--border);
+      box-shadow: var(--sh-sm)
+    }
+
+    .ci:active {
+      transform: scale(.99)
+    }
+
+    .ci.done {
+      background: var(--bg);
+      border-color: var(--border-soft)
+    }
+
+    [data-theme="dark"] .ci.done {
+      background: var(--surface-alt)
+    }
+
+    /* checkbox box */
+    .cbox {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      border: 2px solid var(--border);
+      border-radius: var(--r-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      flex-shrink: 0;
+      transition: background var(--tb), border-color var(--tb), transform var(--tf);
+    }
+
+    .ci.done .cbox {
+      background: var(--green);
+      border-color: var(--green);
+      transform: scale(1.06)
+    }
+
+    .tick {
+      opacity: 0;
+      transform: scale(.3) rotate(-10deg);
+      transition: opacity var(--tb) var(--ease), transform var(--tb) var(--ease);
+    }
+
+    .ci.done .tick {
+      opacity: 1;
+      transform: scale(1) rotate(0)
+    }
+
+    /* text body */
+    .ci-body {
+      flex: 1;
+      min-width: 0
+    }
+
+    .ci-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
+      transition: color var(--tf);
+    }
+
+    .ci.done .ci-title {
+      color: var(--ink-4);
+      text-decoration: line-through;
+      text-decoration-color: var(--border)
+    }
+
+    .ci-why {
+      font-size: 12px;
+      color: var(--ink-3);
+      margin-top: 5px;
+      line-height: 1.65;
+      display: none;
+    }
+
+    .ci.open .ci-why {
+      display: block
+    }
+
+    .ci.done .ci-why {
+      display: none
+    }
+
+    /* expand chevron — visible on mobile, hidden tablet+ */
+    .xbtn {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      color: var(--ink-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0;
+      transition: background var(--tf), transform var(--tb) var(--ease);
+    }
+
+    .ci.open .xbtn {
+      transform: rotate(180deg);
+      background: var(--accent-lt);
+      color: var(--accent-dk)
+    }
+
+    .ci.done .xbtn {
+      display: none
+    }
+
+    /* badge */
+    .badge {
+      font-family: var(--ff-m);
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: var(--r-pill);
+      flex-shrink: 0;
+      align-self: flex-start;
+      margin-top: 3px;
+    }
+
+    .b-c {
+      background: var(--red-bg);
+      color: var(--red)
+    }
+
+    .b-e {
+      background: var(--amber-bg);
+      color: var(--amber)
+    }
+
+    .b-p {
+      background: var(--green-bg);
+      color: var(--green)
+    }
+
+    /* ═══════════════════════════════════════════
+   RESET BUTTON
+═══════════════════════════════════════════ */
+    .reset-row {
+      padding: var(--s4) 0 var(--s8);
+      text-align: center
+    }
+
+    .reset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s2);
+      padding: 10px var(--s6);
+      border: 1px solid var(--border);
+      border-radius: var(--r-pill);
+      font-family: var(--ff-m);
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      transition: all var(--tf);
+    }
+
+    .reset-btn:hover {
+      border-color: var(--red);
+      color: var(--red);
+      background: var(--red-bg)
+    }
+
+    /* ═══════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════ */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--s6) + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--ink-2);
+      color: var(--bg);
+      padding: 9px var(--s5);
+      border-radius: var(--r-pill);
+      font-family: var(--ff-m);
+      font-size: 10px;
+      letter-spacing: .06em;
+      white-space: nowrap;
+      opacity: 0;
+      transition: all var(--tb) var(--ease);
+      z-index: 50;
+      pointer-events: none;
+      box-shadow: var(--sh-md);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0)
+    }
+
+    /* ═══════════════════════════════════════════
+   TABLET ≥ 600px
+═══════════════════════════════════════════ */
+    @media(min-width:600px) {
+      :root {
+        --gutter: 28px
+      }
+
+      .ci-why {
+        display: block
+      }
+
+      /* always show "why" on tablet+ */
+      .xbtn {
+        display: none
+      }
+
+      /* hide expand chevron */
+      .list {
+        gap: 10px
+      }
+
+      .hd-title {
+        font-size: clamp(36px, 6vw, 56px)
+      }
+    }
+
+    /* ═══════════════════════════════════════════
+   DESKTOP ≥ 960px — sidebar layout
+═══════════════════════════════════════════ */
+    @media(min-width:960px) {
+      :root {
+        --gutter: 40px
+      }
+
+      .hd-ghost {
+        font-size: clamp(80px, 12vw, 130px)
+      }
+
+      .wrap {
+        display: grid;
+        grid-template-columns: 256px 1fr;
+        align-items: start
+      }
+
+      /* Sidebar */
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        position: sticky;
+        top: 98px;
+        padding: var(--s8) var(--s6) var(--s8) var(--gutter);
+        border-right: 1px solid var(--border);
+        max-height: calc(100dvh - 110px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border) transparent;
+      }
+
+      /* Hide mobile score card on desktop */
+      .score-card {
+        display: none
+      }
+
+      /* Sidebar ring */
+      .sb-ring-wrap {
+        position: relative;
+        width: 96px;
+        height: 96px;
+        margin: 0 auto var(--s5);
+      }
+
+      .sb-ring-wrap svg {
+        transform: rotate(-90deg)
+      }
+
+      .sbr-t {
+        fill: none;
+        stroke: var(--border);
+        stroke-width: 5
+      }
+
+      .sbr-v {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 5;
+        stroke-linecap: round;
+        stroke-dasharray: 239;
+        stroke-dashoffset: 239;
+        transition: stroke-dashoffset var(--ts) var(--ease);
+      }
+
+      .sb-inner {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sb-n {
+        font-family: var(--ff-d);
+        font-size: 22px;
+        font-weight: 900;
+        color: var(--ink);
+        line-height: 1
+      }
+
+      .sb-d {
+        font-family: var(--ff-m);
+        font-size: 9px;
+        color: var(--ink-4);
+        letter-spacing: .05em
+      }
+
+      .sb-score-wrap {
+        text-align: center;
+        margin-bottom: var(--s8)
+      }
+
+      .sb-pct {
+        font-family: var(--ff-m);
+        font-size: 10px;
+        color: var(--accent-dk);
+        font-weight: 600;
+        margin-bottom: 2px
+      }
+
+      .sb-msg {
+        font-family: var(--ff-d);
+        font-style: italic;
+        font-size: 13px;
+        color: var(--ink-3);
+        max-width: 160px;
+        margin: 0 auto
+      }
+
+      /* Sidebar nav */
+      .sb-nav-lbl {
+        font-family: var(--ff-m);
+        font-size: 9px;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--ink-4);
+        margin-bottom: var(--s3);
+        padding-left: 4px
+      }
+
+      .sb-list {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin-bottom: var(--s6)
+      }
+
+      .sb-item {
+        display: flex;
+        align-items: center;
+        gap: var(--s3);
+        padding: 9px var(--s3);
+        border-radius: var(--r-md);
+        width: 100%;
+        text-align: left;
+        transition: background var(--tf);
+      }
+
+      .sb-item:hover {
+        background: var(--surface-alt)
+      }
+
+      .sb-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        flex-shrink: 0
+      }
+
+      .sb-nm {
+        flex: 1;
+        font-size: 13px;
+        color: var(--ink-2)
+      }
+
+      .sb-ct {
+        font-family: var(--ff-m);
+        font-size: 10px;
+        color: var(--ink-4)
+      }
+
+      .main {
+        padding: var(--s8) var(--s10) var(--s16) var(--s10)
+      }
+
+      .pillar {
+        margin-bottom: var(--s12)
+      }
+    }
+
+    @media(min-width:1200px) {
+      .wrap {
+        grid-template-columns: 288px 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="hd">
+    <div class="hd-eye">
+      <div class="hd-dot"></div>
+      <span class="hd-tag">Quality Framework — v2.0</span>
+    </div>
+    <h1 class="hd-title">The Designer's<br><em>Checklist</em></h1>
+    <p class="hd-sub">A principled quality framework across every design discipline. Tap an item to check it — each one
+      explains <em>why</em> it matters.</p>
+    <div class="hd-ghost" aria-hidden="true">Check</div>
+
+    <!-- Theme toggle -->
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">
+      <div class="theme-thumb">
+        <!-- Sun -->
+        <svg id="ico-sun" width="12" height="12" viewBox="0 0 16 16" fill="none">
+          <circle cx="8" cy="8" r="3" stroke="white" stroke-width="1.7" />
+          <line x1="8" y1="1" x2="8" y2="3.2" stroke="white" stroke-width="1.7" stroke-linecap="round" />
+          <line x1="8" y1="12.8" x2="8" y2="15" stroke="white" stroke-width="1.7" stroke-linecap="round" />
+          <line x1="1" y1="8" x2="3.2" y2="8" stroke="white" stroke-width="1.7" stroke-linecap="round" />
+          <line x1="12.8" y1="8" x2="15" y2="8" stroke="white" stroke-width="1.7" stroke-linecap="round" />
+          <line x1="3.1" y1="3.1" x2="4.7" y2="4.7" stroke="white" stroke-width="1.7" stroke-linecap="round" />
+          <line x1="11.3" y1="11.3" x2="12.9" y2="12.9" stroke="white" stroke-width="1.7" stroke-linecap="round" />
+          <line x1="3.1" y1="12.9" x2="4.7" y2="11.3" stroke="white" stroke-width="1.7" stroke-linecap="round" />
+          <line x1="11.3" y1="4.7" x2="12.9" y2="3.1" stroke="white" stroke-width="1.7" stroke-linecap="round" />
+        </svg>
+        <!-- Moon -->
+        <svg id="ico-moon" width="12" height="12" viewBox="0 0 16 16" fill="none" style="display:none">
+          <path d="M13.5 10.5A6 6 0 0 1 5.5 2.5a6 6 0 1 0 8 8z" stroke="white" stroke-width="1.7" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </div>
+    </button>
+  </header>
+
+  <!-- PROGRESS BAR -->
+  <div class="prog">
+    <span class="prog-lbl" id="pLbl">0 of 0</span>
+    <div class="prog-track">
+      <div class="prog-fill" id="pFill"></div>
+    </div>
+    <span class="prog-pct" id="pPct">0%</span>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs-shell">
+    <div class="tabs-row" id="tabs" role="tablist"></div>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <div class="wrap">
+
+    <!-- SIDEBAR (desktop only) -->
+    <aside class="sidebar">
+      <div class="sb-score-wrap">
+        <div class="sb-ring-wrap">
+          <svg width="96" height="96" viewBox="0 0 96 96">
+            <circle class="sbr-t" cx="48" cy="48" r="38" />
+            <circle class="sbr-v" id="sbRv" cx="48" cy="48" r="38" />
+          </svg>
+          <div class="sb-inner">
+            <div class="sb-n" id="sbN">0</div>
+            <div class="sb-d" id="sbD">/ 0</div>
+          </div>
+        </div>
+        <div class="sb-pct" id="sbPct">0% complete</div>
+        <div class="sb-msg" id="sbMsg">Start working through each pillar</div>
+      </div>
+
+      <div class="sb-nav-lbl">Pillars</div>
+      <div class="sb-list" id="sbList"></div>
+
+      <button class="reset-btn" id="sbReset">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+          <path d="M9 5A4 4 0 1 1 5 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          <polyline points="5,1 8,1 8,4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        Reset all
+      </button>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="main">
+
+      <!-- Mobile score card -->
+      <div class="score-card">
+        <div class="sc-ring">
+          <svg width="60" height="60" viewBox="0 0 60 60">
+            <circle class="sc-rt" cx="30" cy="30" r="24" />
+            <circle class="sc-rv" id="scRv" cx="30" cy="30" r="24" />
+          </svg>
+          <div class="sc-pct" id="scPct">0%</div>
+        </div>
+        <div class="sc-info">
+          <div class="sc-n" id="scN">0</div>
+          <div class="sc-of" id="scOf">of 0 items</div>
+          <div class="sc-msg" id="scMsg">Start working through each pillar</div>
+        </div>
+      </div>
+
+      <!-- AI Upload Zone -->
+      <div class="ai-zone" id="aiZone">
+        <input type="file" id="aiFile" class="ai-hidden-input" accept="image/png, image/jpeg, image/webp">
+
+        <div id="aiDefault">
+          <div class="ai-zone-header">
+            <svg class="ai-zone-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            Auto-Analyze
+          </div>
+          <div class="ai-zone-title">Upload a Design</div>
+          <div class="ai-zone-desc">Let AI check your design against this pillar's requirements. JPG, PNG, or WebP.
+          </div>
+          <button class="ai-upload-btn" id="aiUploadBtn">Select File</button>
+        </div>
+
+        <div class="ai-preview-wrap" id="aiPreviewWrap">
+          <img src="" alt="Design preview" class="ai-preview-img" id="aiPreviewImg">
+          <div class="ai-preview-meta">
+            <div class="ai-preview-name" id="aiPreviewName">design.jpg</div>
+            <div class="ai-preview-size" id="aiPreviewSize">1.2 MB</div>
+          </div>
+          <div>
+            <button class="ai-remove-btn" id="aiRemoveBtn">Change</button>
+            <button class="ai-analyze-btn" id="aiAnalyzeBtn">Analyze Design</button>
+          </div>
+        </div>
+
+        <div class="ai-coming-soon" id="aiMotionSoon">
+          <div class="ai-zone-title" style="font-size: 15px; margin-bottom: 6px;">Automated Video Analysis</div>
+          Motion analysis for MP4/GIF is coming soon! For now, please use the manual checklist below.
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="legend">
+        <div class="leg-item">
+          <div class="leg-dot" style="background:var(--red)"></div>Critical — never skip
+        </div>
+        <div class="leg-item">
+          <div class="leg-dot" style="background:var(--amber)"></div>Essential — strongly advised
+        </div>
+        <div class="leg-item">
+          <div class="leg-dot" style="background:var(--green)"></div>Polish — elevates the work
+        </div>
+      </div>
+
+      <div id="panels"></div>
+
+      <div class="reset-row">
+        <button class="reset-btn" id="mReset">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+            <path d="M9 5A4 4 0 1 1 5 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <polyline points="5,1 8,1 8,4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+          Reset checklist
+        </button>
+      </div>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ═══════════════════════════════════════════
+       DATA
+    ═══════════════════════════════════════════ */
+    const DATA = {
+
+      product: {
+        label: 'Product', pillars: [
+          {
+            id: 'clarity', name: 'Clarity', icon: '◎', clr: '#c47c32', bg: 'rgba(196,124,50,.1)', desc: 'Users understand without thinking', items: [
+              { t: 'Every screen has one clear primary action', w: 'Multiple competing CTAs split attention and reduce conversion. One hero action forces you to prioritize what truly matters for the user.', b: 'c' },
+              { t: 'UI copy is written for users, not the system', w: 'Error messages using internal jargon destroy trust and leave users stranded. Write as you\'d explain it to a friend.', b: 'c' },
+              { t: 'Empty states give users a path forward', w: 'A blank screen with no guidance is a dead end. Good empty states educate and motivate first-time users.', b: 'e' },
+              { t: 'Visual hierarchy guides the eye without effort', w: 'Users scan before they read. Your layout should lead them from most to least important without them deciding where to look.', b: 'c' },
+              { t: 'Loading and system states are communicated', w: 'Silence during processing feels like failure. Feedback keeps users in control and reduces anxiety.', b: 'e' },
+            ]
+          },
+          {
+            id: 'usability', name: 'Usability', icon: '⊡', clr: '#2e7d5f', bg: 'rgba(46,125,95,.1)', desc: 'Works for real people in real conditions', items: [
+              { t: 'Touch targets are minimum 44×44px', w: 'Smaller targets cause mis-taps. This is an Apple and Google standard backed by ergonomic research on thumb reach.', b: 'c' },
+              { t: 'Design works at 200% text zoom', w: 'Many users with vision impairments rely on system-level text scaling. Layouts that break at zoom fail accessibility.', b: 'c' },
+              { t: 'Interactive elements look interactive', w: 'Links that look like text and buttons that look decorative create confusion. Affordance is fundamental to UX.', b: 'e' },
+              { t: 'Error states offer recovery paths, not just blame', w: 'Good error design turns a frustrating moment into trust-building by showing exactly how to fix the issue.', b: 'e' },
+              { t: 'Flow tested with at least 3 real users', w: 'You are not your user. Testing reveals assumptions that kill usability in the wild.', b: 'c' },
+            ]
+          },
+          {
+            id: 'consistency', name: 'Consistency', icon: '⊞', clr: '#3a6fae', bg: 'rgba(58,111,174,.1)', desc: 'Feels like one cohesive thing', items: [
+              { t: 'Spacing follows a defined scale (4pt or 8pt grid)', w: 'Inconsistent spacing creates visual noise users feel even if they can\'t name it. A grid makes everything intentional.', b: 'e' },
+              { t: 'Component states fully defined (hover, active, disabled, error)', w: 'Undefined states lead to developer guesswork and break the user\'s mental model.', b: 'e' },
+              { t: 'Terminology is consistent across all screens', w: 'Calling the same thing "cart", "basket", and "bag" confuses users and signals sloppiness.', b: 'e' },
+              { t: 'Color usage is semantically consistent', w: 'If red means danger on one screen and excitement on another, your color system loses all meaning.', b: 'e' },
+            ]
+          },
+          {
+            id: 'intent', name: 'Intentionality', icon: '◈', clr: '#8e44ad', bg: 'rgba(142,68,173,.1)', desc: 'Every element earns its place', items: [
+              { t: 'Every design decision can be justified with a reason', w: 'If you can\'t explain why something is the way it is, it\'s likely arbitrary. Great design is deliberate at every level.', b: 'e' },
+              { t: 'No decorative elements exist without purpose', w: 'Decoration without function adds cognitive load and visual clutter. Restraint is a design skill.', b: 'p' },
+              { t: 'Most important content gets the most visual weight', w: 'Size, color, and position are votes. The design\'s votes should align with what matters most to the user.', b: 'e' },
+              { t: 'Animations serve communication, not performance', w: 'Animation that exists purely for style slows users down. Motion should always carry meaning.', b: 'p' },
+            ]
+          },
+        ]
+      },
+
+      brand: {
+        label: 'Brand', pillars: [
+          {
+            id: 'b-identity', name: 'Identity', icon: '◉', clr: '#c47c32', bg: 'rgba(196,124,50,.1)', desc: 'Recognizable and ownable', items: [
+              { t: 'Logo works in one color (pure black or white)', w: 'A logo dependent on color fails on embroidery, stamps, fax, and countless real-world applications.', b: 'c' },
+              { t: 'Brand is recognizable without its name', w: 'The strongest brands communicate identity through shape or color alone. Test for this.', b: 'e' },
+              { t: 'Visual style is distinct from direct competitors', w: 'A brand that looks like its competitors gives no visual reason to choose it. Differentiation is strategy.', b: 'c' },
+              { t: 'Logo minimum size is defined and tested', w: 'Most logos become illegible below a certain size. Defining this prevents poor real-world application.', b: 'e' },
+              { t: 'Identity has a consistent visual fingerprint', w: 'There should be a thread — texture, type treatment, layout — that makes everything feel cohesive.', b: 'e' },
+            ]
+          },
+          {
+            id: 'b-system', name: 'System', icon: '⊟', clr: '#2e7d5f', bg: 'rgba(46,125,95,.1)', desc: 'Scales across every touchpoint', items: [
+              { t: 'Palettes defined with hex, CMYK, and Pantone values', w: 'Color without specification is subjective. Exact values are needed across print, screen, and merchandise.', b: 'c' },
+              { t: 'Typography hierarchy documented (H1–H3, body, caption)', w: 'Without a type system, every designer reinvents hierarchy differently. This is how brands drift.', b: 'c' },
+              { t: 'Brand tested at large and small format', w: 'A billboard and a business card are both brand touchpoints. Test at 3 meters and at 5 centimeters.', b: 'e' },
+              { t: 'Clear space rules defined for the logo', w: 'When elements crowd the logo, brand presence weakens. Protected space maintains dignity and legibility.', b: 'e' },
+              { t: '"Don\'t do" section exists in the guidelines', w: 'Negative examples teach faster than positive ones. Showing misuse prevents the most common brand violations.', b: 'p' },
+            ]
+          },
+          {
+            id: 'b-voice', name: 'Voice & Tone', icon: '◎', clr: '#3a6fae', bg: 'rgba(58,111,174,.1)', desc: 'Brand sounds like itself everywhere', items: [
+              { t: 'Brand voice described with 3–5 precise adjectives', w: 'Vague guidance like "professional" is useless. Specific adjectives with examples actually guide writing.', b: 'e' },
+              { t: 'Distinct verbal identity exists beyond visuals', w: 'The strongest brands are recognizable by how they write, not just look. Think Oatly or Innocent Drinks.', b: 'e' },
+              { t: 'Tone guidance exists for different contexts', w: 'A brand can be playful on social and precise in a contract. Voice is consistent; tone is contextual.', b: 'p' },
+            ]
+          },
+          {
+            id: 'b-applic', name: 'Application', icon: '◈', clr: '#8e44ad', bg: 'rgba(142,68,173,.1)', desc: 'Performs in the real world', items: [
+              { t: 'Brand applied across at least 5 real touchpoints', w: 'Identity looks different on a card, website, packaging, social, and tote. Test all of them.', b: 'c' },
+              { t: 'Photography and illustration style is documented', w: 'Imagery carries brand personality as much as any logo. Inconsistent image style is a brand failure.', b: 'e' },
+              { t: 'Brand feels appropriate for its target audience', w: 'A children\'s brand using dark editorial aesthetics has a fundamental misalignment between identity and audience.', b: 'c' },
+              { t: 'Iconography and illustration are stylistically consistent', w: 'Mixed icon styles (flat, 3D, line-art) break the visual coherence of the brand.', b: 'e' },
+            ]
+          },
+        ]
+      },
+
+      social: {
+        label: 'Social Media', pillars: [
+          {
+            id: 's-format', name: 'Format & Specs', icon: '◻', clr: '#c47c32', bg: 'rgba(196,124,50,.1)', desc: 'Right size, right platform, every time', items: [
+              { t: 'Design uses the correct dimensions for each platform', w: 'An Instagram square posted to a LinkedIn banner gets cropped badly. Every platform has different spec requirements — verify before exporting.', b: 'c' },
+              { t: 'Safe zones are respected for all critical content', w: 'Text and faces can be cropped by platform UI, profile overlays, or rounded corners. Keep key content inside the safe zone.', b: 'c' },
+              { t: 'Design is tested in both feed and notification preview sizes', w: 'A design that looks great at full size can become unreadable at 56×56px in a notification or preview.', b: 'e' },
+              { t: 'Multiple aspect ratios created where required (1:1, 9:16, 1.91:1)', w: 'A campaign that lives across feed, Stories, and ads needs adapts for each format — not a forced crop of one size.', b: 'e' },
+            ]
+          },
+          {
+            id: 's-thumb', name: 'Thumb-Stop Power', icon: '◉', clr: '#2e7d5f', bg: 'rgba(46,125,95,.1)', desc: 'Earns attention in the scroll', items: [
+              { t: 'Design communicates its message within 1–2 seconds', w: 'Social feeds are scanned at speed. If the message isn\'t instantly clear, the user has already scrolled past.', b: 'c' },
+              { t: 'There is a single dominant visual focus point', w: 'Content with no clear focal point is visually ambiguous. The eye needs somewhere to land first.', b: 'c' },
+              { t: 'Text is readable without zooming on a phone screen', w: 'Most social content is viewed on small screens held at arm\'s length. If you need to squint, it fails.', b: 'c' },
+              { t: 'The first frame (or static thumbnail) does the heavy lifting', w: 'Autoplay is not guaranteed. The first frame must compel the viewer to stop — treat it like a cover.', b: 'e' },
+              { t: 'Color and contrast are strong enough to stand out on a white feed', w: 'A predominantly white or pale design disappears against a white platform background. Test it in context.', b: 'e' },
+            ]
+          },
+          {
+            id: 's-copy', name: 'Copy & Messaging', icon: '⊡', clr: '#3a6fae', bg: 'rgba(58,111,174,.1)', desc: 'Words that work at social speed', items: [
+              { t: 'Headline text is maximum 6–8 words', w: 'Long headlines on social get ignored. Short, punchy phrases are retained. Edit relentlessly.', b: 'e' },
+              { t: 'Key message is legible with sound off', w: 'The vast majority of social video is consumed muted. Your message must work in silence.', b: 'c' },
+              { t: 'CTA is clear, single, and actionable', w: '"Follow, like, subscribe, share, and comment" is not a CTA — it\'s a wish list. Pick one action and make it obvious.', b: 'e' },
+              { t: 'Captions and on-screen text are synchronized', w: 'Text appearing before or after the relevant visual moment creates confusion and reduces message retention.', b: 'e' },
+            ]
+          },
+          {
+            id: 's-brand', name: 'Brand Consistency', icon: '◈', clr: '#8e44ad', bg: 'rgba(142,68,173,.1)', desc: 'Unmistakably the same brand everywhere', items: [
+              { t: 'Brand colors and typography are used consistently', w: 'Each post should feel like it belongs to the same visual family — even when content topics vary.', b: 'e' },
+              { t: 'Logo or brand mark is present in a consistent position', w: 'Consistent logo placement builds brand recognition over repeated impressions. Top-left or bottom-right are convention.', b: 'e' },
+              { t: 'Content style is consistent across the grid or feed', w: 'On platforms like Instagram, the visual grid is itself a brand asset. Inconsistent styles create a chaotic first impression.', b: 'e' },
+              { t: 'Tone of copy matches brand voice guidelines', w: 'A formal brand that suddenly becomes slang-heavy on social confuses followers and weakens trust.', b: 'e' },
+              { t: 'Templates exist for recurring content types', w: 'Creating every post from scratch leads to visual drift. Templates enforce consistency and save significant time.', b: 'p' },
+            ]
+          },
+          {
+            id: 's-access', name: 'Accessibility', icon: '⊞', clr: '#c47c32', bg: 'rgba(196,124,50,.1)', desc: 'Inclusive by design', items: [
+              { t: 'Text overlays have sufficient contrast against backgrounds', w: 'Low-contrast text on image backgrounds is one of the most common and avoidable social media accessibility failures.', b: 'c' },
+              { t: 'Alt text is written for all static posts', w: 'Alt text on images makes content accessible to screen reader users and improves SEO on platforms that support it.', b: 'e' },
+              { t: 'Captions or subtitles are included on all video content', w: 'Captions serve deaf and hard-of-hearing users, non-native speakers, and anyone watching without sound.', b: 'e' },
+              { t: 'No rapidly flashing or strobing visuals (3Hz+ rule)', w: 'Rapidly flashing content can trigger photosensitive epileptic seizures. This is a WCAG hard requirement.', b: 'c' },
+            ]
+          },
+        ]
+      },
+
+      print: {
+        label: 'Print', pillars: [
+          {
+            id: 'p-prod', name: 'Production', icon: '⊡', clr: '#c47c32', bg: 'rgba(196,124,50,.1)', desc: 'File is ready for press', items: [
+              { t: 'Bleed set to at least 3mm (0.125 in) on all sides', w: 'Without bleed, any shift during cutting reveals white edges. Bleed ensures artwork extends beyond the trim line.', b: 'c' },
+              { t: 'All colors set to CMYK, not RGB', w: 'RGB colors look vivid on screen but shift dramatically when printed. Always check CMYK output before going to press.', b: 'c' },
+              { t: 'Spot colors (Pantone) correctly labeled if used', w: 'Mislabeled spot colors print as process CMYK and can completely change the final appearance.', b: 'c' },
+              { t: 'Images are minimum 300 DPI at final print size', w: 'Low-resolution images that look fine on screen print blurry. Always check DPI at 100% in print software.', b: 'c' },
+              { t: 'Text converted to outlines or fonts packaged', w: 'Missing fonts cause text to reflow or substitute incorrectly at the printer. Outlining eliminates this risk.', b: 'e' },
+              { t: 'PDF/X-1a or PDF/X-4 export has been made', w: 'These PDF standards are designed for reliable print production. Regular PDFs can cause color and font issues at press.', b: 'e' },
+            ]
+          },
+          {
+            id: 'p-typo', name: 'Typography', icon: 'T', clr: '#2e7d5f', bg: 'rgba(46,125,95,.1)', desc: 'Beautiful and highly legible', items: [
+              { t: 'Body text is minimum 8pt (9–11pt recommended)', w: 'Print text below 8pt becomes illegible for most readers. Always verify at actual print size.', b: 'c' },
+              { t: 'Line length is 50–75 characters for body copy', w: 'Lines too long or short force the eye to work harder. Optimal line length significantly improves readability.', b: 'e' },
+              { t: 'Hyphenation and justification checked and refined', w: 'Automatic hyphenation produces awkward breaks. Justified text can create rivers of white space if unchecked.', b: 'e' },
+              { t: 'Kerning adjusted on display text and headlines', w: 'Auto-kerning is inaccurate at large sizes. Optically kerned headlines feel polished; auto-kerned ones feel digital.', b: 'p' },
+              { t: 'No orphans or widows in body copy', w: 'A single word on a final line (widow) or first line of a column (orphan) creates visual awkwardness and breaks flow.', b: 'p' },
+            ]
+          },
+          {
+            id: 'p-layout', name: 'Layout', icon: '⊞', clr: '#3a6fae', bg: 'rgba(58,111,174,.1)', desc: 'Composition is strong and clear', items: [
+              { t: 'Consistent grid or column structure used throughout', w: 'Grid usage creates visual rhythm and makes multi-page documents feel coherent and professional.', b: 'e' },
+              { t: 'Sufficient white space allows the design to breathe', w: 'Crowded print layouts feel cheap and are harder to read. White space is not wasted — it\'s breathing room.', b: 'e' },
+              { t: 'Hierarchy is immediately legible on first glance', w: 'Readers scan before they read. The most important information should be the first thing the eye lands on.', b: 'c' },
+              { t: 'Print proof reviewed under correct lighting', w: 'Color looks different under warm fluorescent vs. daylight. Proof in conditions close to the final environment.', b: 'e' },
+            ]
+          },
+        ]
+      },
+
+      motion: {
+        label: 'Motion', pillars: [
+          {
+            id: 'm-timing', name: 'Timing & Rhythm', icon: '◎', clr: '#c47c32', bg: 'rgba(196,124,50,.1)', desc: 'Pacing feels natural and intentional', items: [
+              { t: 'Easing curves used — no linear animations', w: 'Linear motion looks mechanical. Objects in the real world accelerate and decelerate. Easing makes motion feel alive.', b: 'c' },
+              { t: 'UI animations are 150–400ms', w: 'Animations longer than 400ms feel sluggish in UI contexts. Below 100ms users can\'t perceive the animation.', b: 'e' },
+              { t: 'Audio and visual elements are synced precisely', w: 'Even a few frames of audio-visual offset feels deeply wrong to viewers, even if they can\'t name why.', b: 'c' },
+              { t: 'Moments of rest exist between motion sequences', w: 'Constant motion exhausts the eye. Stillness gives contrast that makes motion more impactful when it arrives.', b: 'e' },
+            ]
+          },
+          {
+            id: 'm-comm', name: 'Communication', icon: '◈', clr: '#2e7d5f', bg: 'rgba(46,125,95,.1)', desc: 'Motion carries meaning', items: [
+              { t: 'Key message is legible with sound off', w: 'Most social video is consumed without audio. Design muted-first, then add audio as enhancement.', b: 'c' },
+              { t: 'Every motion has a purpose (direct, transition, emphasis)', w: 'Motion that exists purely for style adds noise. Each animation should direct attention or transition context.', b: 'e' },
+              { t: 'Text on screen has sufficient reading time (3s+ per card)', w: 'A widely-used heuristic is reading time plus 1–2 seconds buffer. Short text needs at least 3 seconds on screen.', b: 'e' },
+              { t: 'No rapid flashing at 3Hz or more (seizure safety)', w: 'Flashing at 3+ times per second can trigger photosensitive epileptic seizures. This is a WCAG hard requirement.', b: 'c' },
+            ]
+          },
+          {
+            id: 'm-craft', name: 'Craft', icon: '⊡', clr: '#3a6fae', bg: 'rgba(58,111,174,.1)', desc: 'Execution is polished', items: [
+              { t: 'Export resolution matches the intended platform', w: 'Exporting 720p for a 4K screen or social Reels will reduce quality significantly.', b: 'e' },
+              { t: 'Color grade is consistent across the full piece', w: 'Inconsistent color grading between shots signals an unfinished or rushed project.', b: 'e' },
+              { t: 'Transitions serve the story, not just the editor', w: 'A transition is a narrative tool. Each cut should maintain flow or signal a meaningful change.', b: 'p' },
+            ]
+          },
+        ]
+      },
+
+      web: {
+        label: 'Web / UI', pillars: [
+          {
+            id: 'w-access', name: 'Accessibility', icon: '◎', clr: '#c47c32', bg: 'rgba(196,124,50,.1)', desc: 'The web is for everyone', items: [
+              { t: 'Color contrast meets WCAG AA (4.5:1 body, 3:1 large text)', w: 'Roughly 8% of men have color blindness. Contrast ratios ensure text is legible for everyone.', b: 'c' },
+              { t: 'All images have descriptive alt text', w: 'Screen readers read alt text aloud. Missing or meaningless alt text fails blind users entirely.', b: 'c' },
+              { t: 'Interactive elements are keyboard-navigable', w: 'Many users navigate entirely by keyboard. Tab order and focus states must be logical and visible.', b: 'c' },
+              { t: 'Focus states are visible and styled', w: 'The default browser focus ring is often hidden. Styling focus states improves usability for all keyboard users.', b: 'e' },
+            ]
+          },
+          {
+            id: 'w-perf', name: 'Performance', icon: '⊡', clr: '#2e7d5f', bg: 'rgba(46,125,95,.1)', desc: 'Fast is a design choice', items: [
+              { t: 'Images compressed and in modern formats (WebP, AVIF)', w: 'Images are the largest contributor to page weight. Modern formats offer 30–80% smaller sizes with no visible quality loss.', b: 'e' },
+              { t: 'Web fonts limited to 2–3 families, subset where possible', w: 'Each web font is an HTTP request. Too many fonts dramatically slow page load.', b: 'e' },
+              { t: 'Loading states and skeleton screens are designed', w: 'Blank screens during loading feel broken. Skeleton screens maintain layout and reduce perceived load time.', b: 'e' },
+            ]
+          },
+          {
+            id: 'w-resp', name: 'Responsiveness', icon: '⊞', clr: '#3a6fae', bg: 'rgba(58,111,174,.1)', desc: 'Works on every screen', items: [
+              { t: 'Tested at 320px, 768px, and 1440px minimum', w: 'These three breakpoints cover small phones, tablets, and desktop — the three main usage contexts for most web products.', b: 'c' },
+              { t: 'Touch targets are large enough on mobile (44px min)', w: 'Precise clicks on desktop become imprecise taps on mobile. Undersized targets cause frustration and mis-taps.', b: 'c' },
+              { t: 'Typography scales appropriately across screen sizes', w: 'A headline at 64px on desktop needs redesigning at mobile — not just scaling down.', b: 'e' },
+              { t: 'No horizontal scroll on any breakpoint', w: 'Horizontal scrolling on mobile is almost always a layout error. It signals the design hasn\'t been tested at that size.', b: 'e' },
+            ]
+          },
+        ]
+      },
+
+      packaging: {
+        label: 'Packaging', pillars: [
+          {
+            id: 'pk-shelf', name: 'Shelf Impact', icon: '◉', clr: '#c47c32', bg: 'rgba(196,124,50,.1)', desc: 'Wins at the point of purchase', items: [
+              { t: 'Design is readable from 1–2 meters away', w: 'On a retail shelf, shoppers view packaging from arm\'s length. Brand and key info must read at distance.', b: 'c' },
+              { t: 'Primary face communicates who, what, and why in 3 seconds', w: 'Shoppers make purchase decisions in seconds. Your pack must answer brand, product, and key benefit instantly.', b: 'c' },
+              { t: 'Design stands out surrounded by competitor products', w: 'Packaging is never seen alone. It competes for attention on shelf. Test it surrounded by category competitors.', b: 'c' },
+              { t: 'Color tested in both warm and cool store lighting', w: 'Supermarket lighting is typically fluorescent. Colors vibrant in daylight can appear muddy under these lights.', b: 'e' },
+            ]
+          },
+          {
+            id: 'pk-info', name: 'Information', icon: '⊟', clr: '#2e7d5f', bg: 'rgba(46,125,95,.1)', desc: 'All required info is present and clear', items: [
+              { t: 'All legal/regulatory requirements included and legible', w: 'Missing or illegible mandatory information can prevent a product from being sold or trigger regulatory action.', b: 'c' },
+              { t: 'Barcode on high-contrast background and scans correctly', w: 'A barcode on a busy background can fail to scan at checkout, which is a serious retail problem.', b: 'c' },
+              { t: 'Ingredient/nutritional info meets local legal standards', w: 'Food and pharma packaging has strict legal requirements that vary by region. Non-compliance means product can\'t be sold.', b: 'c' },
+              { t: 'Hierarchy guides: brand → product → benefit → detail', w: 'Shoppers read packaging in layers. Hierarchy should mirror their attention span and purchase journey.', b: 'e' },
+            ]
+          },
+          {
+            id: 'pk-mat', name: 'Material & Production', icon: '◈', clr: '#3a6fae', bg: 'rgba(58,111,174,.1)', desc: 'Survives the real world', items: [
+              { t: 'Design proofed on the actual substrate/material', w: 'Color shifts dramatically between paper stocks, plastics, and foils. A screen proof alone is insufficient.', b: 'c' },
+              { t: 'Design accounts for texture, sheen, or transparency', w: 'Clear bottles, metallic foil, or kraft paper interact with inks in ways a screen proof won\'t show.', b: 'e' },
+              { t: 'Packaging has been physically mocked up', w: 'Flat artwork on a dieline hides problems — text wrapping awkwardly, imagery misaligned across panels.', b: 'e' },
+              { t: 'Sustainability credentials are legible and accurate', w: 'Greenwashing claims are increasingly regulated. Recycling symbols must be correct for the material used.', b: 'e' },
+            ]
+          },
+        ]
+      },
+
+    };
+
+    /* ═══════════════════════════════════════════
+       STATE
+    ═══════════════════════════════════════════ */
+    let S = {}, active = 'product';
+
+    function initS() {
+      Object.keys(DATA).forEach(dk => {
+        S[dk] = S[dk] || {};
+        DATA[dk].pillars.forEach(p => p.items.forEach((_, i) => {
+          if (S[dk][p.id + '_' + i] === undefined) S[dk][p.id + '_' + i] = false;
+        }));
+      });
+    }
+
+    /* ═══════════════════════════════════════════
+       SCORING
+    ═══════════════════════════════════════════ */
+    function totals(dk) {
+      let c = 0, t = 0;
+      DATA[dk].pillars.forEach(p => p.items.forEach((_, i) => { t++; if (S[dk][p.id + '_' + i]) c++; }));
+      return { c, t, pct: t ? Math.round(c / t * 100) : 0 };
+    }
+    function pTotals(dk, pid) {
+      const p = DATA[dk].pillars.find(x => x.id === pid);
+      let c = 0; p.items.forEach((_, i) => { if (S[dk][pid + '_' + i]) c++; });
+      return { c, t: p.items.length };
+    }
+    function statusMsg(pct) {
+      if (!pct) return 'Start working through each pillar';
+      if (pct < 25) return 'Good start — keep pushing';
+      if (pct < 50) return 'Building momentum nicely';
+      if (pct < 75) return 'Halfway there, looking solid';
+      if (pct < 95) return 'Almost there — finish strong';
+      return 'Ready to ship. Excellent work 🎯';
+    }
+
+    /* ═══════════════════════════════════════════
+       REFRESH UI
+    ═══════════════════════════════════════════ */
+    function refresh() {
+      const { c, t, pct } = totals(active);
+
+      document.getElementById('pLbl').textContent = c + ' of ' + t;
+      document.getElementById('pFill').style.width = pct + '%';
+      document.getElementById('pPct').textContent = pct + '%';
+
+      // mobile score card (r=24 → circ≈151)
+      document.getElementById('scRv').style.strokeDashoffset = 151 - (pct / 100) * 151;
+      document.getElementById('scPct').textContent = pct + '%';
+      document.getElementById('scN').textContent = c;
+      document.getElementById('scOf').textContent = 'of ' + t + ' items';
+      document.getElementById('scMsg').textContent = statusMsg(pct);
+
+      // desktop sidebar ring (r=38 → circ≈239)
+      document.getElementById('sbRv').style.strokeDashoffset = 239 - (pct / 100) * 239;
+      document.getElementById('sbN').textContent = c;
+      document.getElementById('sbD').textContent = '/ ' + t;
+      document.getElementById('sbPct').textContent = pct + '% complete';
+      document.getElementById('sbMsg').textContent = statusMsg(pct);
+
+      // sidebar pillar nav
+      const list = document.getElementById('sbList');
+      list.innerHTML = '';
+      DATA[active].pillars.forEach(p => {
+        const { c: pc, t: pt } = pTotals(active, p.id);
+        const btn = document.createElement('button');
+        btn.className = 'sb-item';
+        btn.innerHTML = `<div class="sb-dot" style="background:${p.clr}"></div><span class="sb-nm">${p.name}</span><span class="sb-ct">${pc}/${pt}</span>`;
+        btn.onclick = () => document.getElementById('p-' + p.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        list.appendChild(btn);
+      });
+
+      DATA[active].pillars.forEach(p => {
+        const { c: pc, t: pt } = pTotals(active, p.id);
+        const el = document.getElementById('pct-' + active + '-' + p.id);
+        if (el) el.textContent = pc + '/' + pt;
+      });
+    }
+
+    /* ═══════════════════════════════════════════
+       RENDER TABS
+    ═══════════════════════════════════════════ */
+    function renderTabs() {
+      const el = document.getElementById('tabs');
+      el.innerHTML = '';
+      Object.entries(DATA).forEach(([k, d]) => {
+        const b = document.createElement('button');
+        b.className = 'tab-btn' + (k === active ? ' on' : '');
+        b.textContent = d.label; b.dataset.k = k;
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', k === active);
+        b.onclick = () => switchTab(k);
+        el.appendChild(b);
+      });
+    }
+
+    /* ═══════════════════════════════════════════
+       RENDER PANELS
+    ═══════════════════════════════════════════ */
+    function renderPanels() {
+      const area = document.getElementById('panels');
+      area.innerHTML = '';
+      Object.entries(DATA).forEach(([dk, disc]) => {
+        const panel = document.createElement('div');
+        panel.className = 'panel' + (dk === active ? ' on' : '');
+        panel.id = 'panel-' + dk;
+        panel.setAttribute('role', 'tabpanel');
+
+        disc.pillars.forEach(p => {
+          const { c, t } = pTotals(dk, p.id);
+          const sec = document.createElement('section');
+          sec.className = 'pillar'; sec.id = 'p-' + p.id;
+
+          const hd = document.createElement('div');
+          hd.className = 'pillar-hd';
+          hd.innerHTML = `
+        <div class="pillar-ico" style="background:${p.bg};color:${p.clr}">${p.icon}</div>
+        <div class="pillar-meta">
+          <div class="pillar-name" style="color:${p.clr}">${p.name}</div>
+          <div class="pillar-desc">${p.desc}</div>
+        </div>
+        <div class="pillar-ct" id="pct-${dk}-${p.id}">${c}/${t}</div>`;
+          sec.appendChild(hd);
+
+          const list = document.createElement('div');
+          list.className = 'list';
+
+          p.items.forEach((item, i) => {
+            const key = p.id + '_' + i, done = S[dk][key];
+            const el = document.createElement('button');
+            el.className = 'ci' + (done ? ' done' : '');
+            el.id = 'ci-' + dk + '-' + key;
+            el.setAttribute('role', 'checkbox');
+            el.setAttribute('aria-checked', done);
+            el.innerHTML = `
+          <div class="cbox">
+            <span class="tick">
+              <svg width="11" height="9" viewBox="0 0 11 9" fill="none">
+                <polyline points="1,4.5 4,7.5 10,1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+          <div class="ci-body">
+            <div class="ci-title">${item.t}</div>
+            <div class="ci-why">${item.w}</div>
+          </div>
+          <button class="xbtn" tabindex="-1" aria-label="Expand why">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <polyline points="2,3.5 5,6.5 8,3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <span class="badge b-${item.b}">${item.b === 'c' ? 'critical' : item.b === 'e' ? 'essential' : 'polish'}</span>`;
+
+            el.addEventListener('click', e => {
+              if (e.target.closest('.xbtn')) return;
+              doToggle(dk, p.id, i);
+            });
+            el.querySelector('.xbtn')?.addEventListener('click', e => {
+              e.stopPropagation();
+              el.classList.toggle('open');
+            });
+            el.addEventListener('keydown', e => {
+              if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); doToggle(dk, p.id, i); }
+            });
+            list.appendChild(el);
+          });
+
+          sec.appendChild(list);
+          panel.appendChild(sec);
+        });
+        area.appendChild(panel);
+      });
+    }
+
+    /* ═══════════════════════════════════════════
+       TOGGLE / SWITCH / RESET
+    ═══════════════════════════════════════════ */
+    function doToggle(dk, pid, idx) {
+      const key = pid + '_' + idx;
+      S[dk][key] = !S[dk][key];
+      const el = document.getElementById('ci-' + dk + '-' + key);
+      if (el) {
+        el.classList.toggle('done', S[dk][key]);
+        el.setAttribute('aria-checked', S[dk][key]);
+        if (S[dk][key]) el.classList.remove('open');
+      }
+      refresh();
+    }
+
+    function switchTab(dk) {
+      active = dk;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('on', b.dataset.k === dk);
+        b.setAttribute('aria-selected', b.dataset.k === dk);
+      });
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'panel-' + dk));
+      document.querySelector('.tab-btn.on')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+      refresh();
+
+      // Update AI upload zone based on discipline
+      const isMotion = active === 'motion';
+      const hasFile = !!document.getElementById('aiFile').files.length;
+      document.getElementById('aiDefault').style.display = isMotion ? 'none' : (hasFile ? 'none' : 'block');
+      document.getElementById('aiPreviewWrap').classList.toggle('show', !isMotion && hasFile);
+      document.getElementById('aiMotionSoon').classList.toggle('show', isMotion);
+    }
+
+    function doReset() {
+      if (!confirm('Reset all items?')) return;
+      Object.keys(DATA).forEach(dk => DATA[dk].pillars.forEach(p => p.items.forEach((_, i) => { S[dk][p.id + '_' + i] = false; })));
+      renderPanels(); refresh(); showToast('Checklist reset');
+    }
+
+    /* ═══════════════════════════════════════════
+       TOAST
+    ═══════════════════════════════════════════ */
+    function showToast(m) {
+      const t = document.getElementById('toast');
+      t.textContent = m; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    /* ═══════════════════════════════════════════
+       THEME
+    ═══════════════════════════════════════════ */
+    function applyTheme(dark) {
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      document.getElementById('ico-sun').style.display = dark ? 'none' : 'block';
+      document.getElementById('ico-moon').style.display = dark ? 'block' : 'none';
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light') } catch (e) { }
+    }
+    function initTheme() {
+      let p = 'light';
+      try { p = localStorage.getItem('theme') || p } catch (e) { }
+      if (p === 'light' && window.matchMedia('(prefers-color-scheme:dark)').matches) p = 'dark';
+      applyTheme(p === 'dark');
+    }
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      applyTheme(!dark);
+      showToast(dark ? 'Light mode' : 'Dark mode');
+    });
+
+    /* ═══════════════════════════════════════════
+       AI LOGIC
+    ═══════════════════════════════════════════ */
+    const aiZone = document.getElementById('aiZone');
+    const aiFile = document.getElementById('aiFile');
+    const aiDefault = document.getElementById('aiDefault');
+    const aiPreviewWrap = document.getElementById('aiPreviewWrap');
+
+    document.getElementById('aiUploadBtn').addEventListener('click', () => aiFile.click());
+
+    // Drag & Drop
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(ev => {
+      aiZone.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); });
+    });
+    ['dragenter', 'dragover'].forEach(ev => aiZone.addEventListener(ev, () => aiZone.classList.add('dragover')));
+    ['dragleave', 'drop'].forEach(ev => aiZone.addEventListener(ev, () => aiZone.classList.remove('dragover')));
+
+    aiZone.addEventListener('drop', e => {
+      if (active === 'motion') return;
+      const files = e.dataTransfer.files;
+      if (files.length) handleAiFile(files[0]);
+    });
+
+    aiFile.addEventListener('change', e => {
+      if (e.target.files.length) handleAiFile(e.target.files[0]);
+    });
+
+    document.getElementById('aiRemoveBtn').addEventListener('click', () => {
+      aiFile.value = ''; // clear input
+      switchTab(active); // force UI refresh based on empty file state
+    });
+
+    function handleAiFile(file) {
+      if (!file.type.startsWith('image/')) {
+        showToast('Please upload an image file');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById('aiPreviewImg').src = e.target.result;
+        document.getElementById('aiPreviewName').textContent = file.name;
+        document.getElementById('aiPreviewSize').textContent = (file.size / 1024 / 1024).toFixed(2) + ' MB';
+
+        // Update UI state
+        // Manually update aiFile's files property for the DOM state (workaround for drag and drop)
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        aiFile.files = dt.files;
+
+        switchTab(active);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById('aiAnalyzeBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('aiAnalyzeBtn');
+      const originalText = btn.textContent;
+      const fileInput = document.getElementById('aiFile');
+
+      if (!fileInput.files.length) return;
+
+      const file = fileInput.files[0];
+      const reader = new FileReader();
+
+      btn.textContent = 'Analyzing...';
+      btn.disabled = true;
+      btn.style.opacity = '0.7';
+      showToast('Sending design to AI...');
+
+      reader.onload = async (e) => {
+        const base64Image = e.target.result;
+
+        // Prepare criteria for the current discipline
+        const criteria = [];
+        DATA[active].pillars.forEach(p => {
+          p.items.forEach((item, i) => {
+            criteria.push({
+              id: p.id + '_' + i,
+              title: item.t
+            });
+          });
+        });
+
+        try {
+          // You must deploy this to Vercel and add GEMINI_API_KEY for this to work
+          const res = await fetch('/api/analyze', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              image: base64Image,
+              categoryLabel: DATA[active].label,
+              criteria: criteria
+            })
+          });
+
+          if (!res.ok) {
+            const err = await res.json();
+            throw new Error(err.error || 'Server error');
+          }
+
+          const result = await res.json();
+          let checkedCount = 0;
+
+          Object.keys(result).forEach(key => {
+            // result[key] is a boolean explicitly mapped to "p.id_i"
+            if (result[key] === true && S[active][key] === false) {
+              doToggle(active, key.split('_')[0], parseInt(key.split('_')[1]));
+              checkedCount++;
+            }
+          });
+
+          showToast(`Analysis complete: ${checkedCount} items resolved.`);
+
+        } catch (error) {
+          showToast('Failed: ' + error.message);
+        } finally {
+          btn.textContent = originalText;
+          btn.disabled = false;
+          btn.style.opacity = '1';
+        }
+      };
+
+      // We already ensure the file is under an acceptable size limit (by base64 encoding it and hoping it fits in limits).
+      // A safer bet is reducing resolution on client before sending, but readAsDataURL works for basic uses.
+      reader.readAsDataURL(file);
+    });
+
+    /* ═══════════════════════════════════════════
+       INIT
+    ═══════════════════════════════════════════ */
+    document.getElementById('mReset').addEventListener('click', doReset);
+    document.getElementById('sbReset').addEventListener('click', doReset);
+    initTheme();
+    initS();
+    renderTabs();
+    renderPanels();
+    refresh();
+  </script>
+</body>
+
+</html>

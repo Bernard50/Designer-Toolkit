@@ -1,0 +1,16 @@
+{
+  "name": "designer",
+  "version": "1.0.0",
+  "description": "A principled quality framework across every design discipline. Tap an item to check it off — each one tells you *why* it matters, or upload an image and have AI check it for you automatically.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@google/genai": "^1.42.0"
+  }
+}
